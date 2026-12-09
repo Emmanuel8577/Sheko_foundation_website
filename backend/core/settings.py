@@ -9,7 +9,7 @@ load_dotenv(BASE_DIR / '.env')
 
 SECRET_KEY = os.getenv('SECRET_KEY', 'fallback-secret-key')
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost,.leapcell.dev').split(',')
 
 INSTALLED_APPS = [
     "unfold",  
@@ -65,15 +65,19 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'core.wsgi.application'
 
+import os
 import dj_database_url
 
-# Replace your default DATABASES setting with this:
 DATABASES = {
-    'default': dj_database_url.config(
-        default=os.environ.get('DATABASE_URL', f"sqlite:///{BASE_DIR / 'db.sqlite3'}"),
-        conn_max_age=600
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=300,
+        conn_health_checks=True,
+        disable_server_side_cursors=True,
     )
 }
+if os.environ.get("DATABASE_URL"):
+    DATABASES["default"].setdefault("OPTIONS", {}).setdefault("sslmode", "require")
 
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
@@ -91,9 +95,6 @@ STATIC_URL = 'static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
-STATICFILES_DIRS = [
-    BASE_DIR / "api" / "static",  # Points to backend/api/static
-]
 
 
 # 2. Update UNFOLD config to pass 'sheko_logo.png' directly
@@ -141,6 +142,7 @@ CSRF_TRUSTED_ORIGINS = [
     "https://sheko-foundation-website.vercel.app",
     "https://shekokerjenfoundation.org",
     "https://www.shekokerjenfoundation.org",
+    "https://*.leapcell.dev"
 ]
 
 CORS_ALLOW_CREDENTIALS = True
