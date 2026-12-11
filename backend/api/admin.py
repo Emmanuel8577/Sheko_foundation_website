@@ -77,6 +77,11 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
     list_display = ('username', 'email', 'first_name', 'last_name', 'get_role', 'is_staff', 'is_superuser')
     list_filter = ('is_staff', 'is_superuser', 'profile__role')
 
+    def get_inlines(self, request, obj=None):
+        if obj is None:
+            return ()
+        return self.inlines
+
     def get_role(self, obj):
         if hasattr(obj, 'profile') and obj.profile.role:
             return format_html(
