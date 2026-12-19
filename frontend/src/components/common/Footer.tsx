@@ -162,7 +162,7 @@ export default function Footer() {
 
         {/* Bottom Bar Separator */}
         <div className="border-t border-gray-800/80 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-400 gap-4">
-          <p>© {currentYear} Shekor Kerjen Foundation. All rights reserved.</p>
+          <p>© {currentYear} Sheko Kerjen Foundation. All rights reserved.</p>
 
           <div className="flex items-center space-x-6">
             <Link href="/#" className="hover:text-white transition-colors">
